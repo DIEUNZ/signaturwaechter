@@ -167,8 +167,13 @@ public class ItemSignatureService {
     boolean signedByAdmin = check.isPresent()
         && (check.get().result().verdict() == SignatureVerdict.ECHT
         || "GrieferGames".equals(check.get().signature().name()));
-    return AdminTextDetector.isFake(description, signedByAdmin)
-        ? new Forgery("warning.adminText", "") : null;
+    if (AdminTextDetector.isFake(description, signedByAdmin)) {
+      return new Forgery("warning.adminText", "");
+    }
+    // Name wie ein echtes Admin-Item, aber ohne Admin-Signatur (z. B. Fälschung ohne Beschreibung)
+    boolean knownName = !plain.isEmpty()
+        && ItemCatalog.isKnownName(ItemFingerprint.nameKey(plain.get(0).trim()));
+    return knownName && !signedByAdmin ? new Forgery("warning.catalogName", "") : null;
   }
 
   /** Meldung zu einer erkannten Fälschung: i18n-Schlüssel und Argument. */

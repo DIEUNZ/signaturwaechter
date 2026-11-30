@@ -36,6 +36,12 @@ class ItemCatalogTest {
   }
 
   @Test
+  void knownAdminNamesAreRecognized() {
+    assertTrue(ItemCatalog.isKnownName(ItemFingerprint.nameKey("2 Sommer-Kisten")));
+    assertFalse(ItemCatalog.isKnownName(ItemFingerprint.nameKey("Diamantschwert")));
+  }
+
+  @Test
   void singularAndPluralNamesAreTheSameItem() {
     assertEquals(ItemFingerprint.nameKey("1 Vote-Kiste"), ItemFingerprint.nameKey("# Vote-Kisten"));
     assertEquals(ItemFingerprint.nameKey("7 Sommer-Kisten"),

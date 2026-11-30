@@ -7,6 +7,8 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Katalog echter Admin-Items: feste Beschreibung -> Name, den das echte Item trägt. Stammt aus
@@ -16,6 +18,8 @@ import java.util.Map;
 public final class ItemCatalog {
 
   private static final Map<String, String> EXPECTED = load();
+  private static final Set<String> NAME_KEYS = EXPECTED.values().stream()
+      .map(ItemFingerprint::nameKey).collect(Collectors.toSet());
 
   private ItemCatalog() {
   }
@@ -26,6 +30,11 @@ public final class ItemCatalog {
    */
   public static String expectedName(String catalogKey) {
     return EXPECTED.get(catalogKey);
+  }
+
+  /** Ob der Itemname (als {@link ItemFingerprint#nameKey}) der eines echten Admin-Items ist. */
+  public static boolean isKnownName(String nameKey) {
+    return NAME_KEYS.contains(nameKey);
   }
 
   private static Map<String, String> load() {
