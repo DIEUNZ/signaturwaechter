@@ -21,6 +21,12 @@ test("übernimmt nur erlaubte Felder", () => {
   assert.deepEqual(embed.fields, [{ name: "Melder", value: "Spieler", inline: true }]);
 });
 
+test("entschärft versteckte Markdown-Links", () => {
+  const body = valid();
+  body.embeds[0].description = "[Gewinn abholen](https://evil.example)";
+  assert.ok(!sanitize(body).description.includes("]("));
+});
+
 test("lehnt kaputte oder zu große Meldungen ab", () => {
   assert.equal(sanitize(null), null);
   assert.equal(sanitize({ embeds: [] }), null);

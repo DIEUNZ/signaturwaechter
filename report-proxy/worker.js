@@ -56,11 +56,16 @@ export function sanitize(body) {
     return null;
   }
   return {
-    title: source.title,
-    description: source.description,
+    title: defang(source.title),
+    description: defang(source.description),
     timestamp: new Date().toISOString(),
-    fields: fields.map((f) => ({ name: f.name, value: f.value, inline: f.inline === true })),
+    fields: fields.map((f) => ({ name: defang(f.name), value: defang(f.value), inline: f.inline === true })),
   };
+}
+
+// "[Text](url)" würde in Discord als versteckter Link angezeigt; ein Zero-Width-Space macht ihn wirkungslos
+function defang(text) {
+  return text.replaceAll("](", "]​(");
 }
 
 function isText(value, max) {
