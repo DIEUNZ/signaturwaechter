@@ -11,8 +11,9 @@ import java.util.List;
  */
 public final class ReportPayload {
 
-  static final int FIELD_LIMIT = 1024;
-  static final int DESCRIPTION_LIMIT = 4096;
+  // Discord erlaubt höchstens 6000 Zeichen je Embed: 2800 + 3 Felder à 900 + Rest bleibt darunter
+  static final int FIELD_LIMIT = 900;
+  static final int DESCRIPTION_LIMIT = 2800;
   private static final String CUT_MARK = "\n… [gekürzt]";
 
   private ReportPayload() {
