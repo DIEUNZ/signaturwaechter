@@ -15,7 +15,7 @@ public final class SignatureExtractor {
   public static final String DEFAULT_PATTERN =
       "(?i)signiert von\\s+(\\S+)\\s+am\\s+(\\d{1,2}\\.\\d{1,2}\\.\\d{4})";
 
-  // Legacy-Farbcodes wie §a oder &a
+  // Legacy-Farbcodes wie §a oder &a: werden nur aus gelesenem Item-Text entfernt, nie erzeugt
   private static final Pattern COLOR_CODES = Pattern.compile("(?i)[§&][0-9a-fk-orx]");
 
   private final Pattern pattern;

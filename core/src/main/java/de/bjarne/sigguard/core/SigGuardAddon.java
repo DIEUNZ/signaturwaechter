@@ -18,8 +18,10 @@ import net.labymod.api.models.addon.annotation.AddonMain;
 
 /**
  * Einstiegspunkt: warnt vor gefälschten Signaturen und erinnert an Auktionen.
- * Liest nur lokale Item-Daten, sendet nichts an den Server. Einzige Ausnahme: die abschaltbare
- * Erkennung anderer Addon-Nutzer (Version per LabyConnect).
+ * Liest nur lokale Item-Daten und sendet nichts an den Spielserver. Es gibt zwei Ausnahmen: "Fehler
+ * melden" (nur nach Klick, über den Melde-Proxy an Discord, mit Spielername) und die standardmäßig
+ * ausgeschaltete Erkennung anderer Addon-Nutzer (Version per LabyConnect). "/aht sammeln" schreibt
+ * eine lokale Datei.
  */
 @AddonMain
 public class SigGuardAddon extends LabyAddon<SigGuardConfiguration> {

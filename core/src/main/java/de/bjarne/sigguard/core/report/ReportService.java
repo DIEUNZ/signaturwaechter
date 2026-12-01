@@ -161,6 +161,7 @@ public class ReportService {
   }
 
   private static Snapshot snapshot(Hovered hovered) {
+    // Legacy-Farbcodes (&c) nur als lesbarer Rohtext im Bericht an den Entwickler, nie zur Anzeige
     LegacyComponentSerializer serializer = LegacyComponentSerializer.legacyAmpersand();
     List<String> lore = new ArrayList<>();
     for (Component line : hovered.rawLines()) {
@@ -188,7 +189,10 @@ public class ReportService {
     json.addProperty("signature", fingerprint.verdict());
     json.addProperty("codeAboveSignature", ItemFingerprint.codeAboveSignature(hovered.lines()));
     JsonArray description = new JsonArray();
-    fingerprint.description().stream().limit(12).forEach(description::add);
+    List<String> fixed = fingerprint.description();
+    for (int i = 0; i < Math.min(12, fixed.size()); i++) {
+      description.add(fixed.get(i));
+    }
     json.add("description", description);
     JsonArray codes = new JsonArray();
     hovered.codes().forEach(codes::add);

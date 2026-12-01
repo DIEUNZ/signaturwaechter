@@ -6,9 +6,9 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * Katalog echter Admin-Items: feste Beschreibung -> Name, den das echte Item trägt. Stammt aus
@@ -18,8 +18,7 @@ import java.util.stream.Collectors;
 public final class ItemCatalog {
 
   private static final Map<String, String> EXPECTED = load();
-  private static final Set<String> NAME_KEYS = EXPECTED.values().stream()
-      .map(ItemFingerprint::nameKey).collect(Collectors.toSet());
+  private static final Set<String> NAME_KEYS = nameKeys(EXPECTED);
 
   private ItemCatalog() {
   }
@@ -35,6 +34,15 @@ public final class ItemCatalog {
   /** Ob der Itemname (als {@link ItemFingerprint#nameKey}) der eines echten Admin-Items ist. */
   public static boolean isKnownName(String nameKey) {
     return NAME_KEYS.contains(nameKey);
+  }
+
+  // Schleife statt Stream (LabyMod-Richtlinie 1.2)
+  private static Set<String> nameKeys(Map<String, String> names) {
+    Set<String> keys = new HashSet<>();
+    for (String name : names.values()) {
+      keys.add(ItemFingerprint.nameKey(name));
+    }
+    return keys;
   }
 
   private static Map<String, String> load() {
