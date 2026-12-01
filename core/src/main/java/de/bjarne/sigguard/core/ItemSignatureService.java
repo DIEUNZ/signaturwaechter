@@ -22,7 +22,6 @@ import net.labymod.api.Laby;
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.component.serializer.plain.PlainTextComponentSerializer;
 import net.labymod.api.client.world.item.ItemStack;
-import net.labymod.api.nbt.tags.NBTTagCompound;
 
 /**
  * Verbindet Minecraft-Items mit der Erkennungslogik und cached Ergebnisse.
@@ -123,18 +122,8 @@ public class ItemSignatureService {
     if (!path.equals("spawn_egg")) {
       return null;
     }
-    try {
-      NBTTagCompound tag = itemStack.getNBTTag();
-      if (tag != null && tag.contains("EntityTag")) {
-        String fromTag = SpawnEggDetector.mobFromEntityTag(
-            tag.getCompound("EntityTag").getString("id"));
-        if (fromTag != null) {
-          return fromTag;
-        }
-      }
-    } catch (RuntimeException ignored) {
-      // Versionen ohne lesbare NBT-Daten: dann bleibt nur der Schadenswert
-    }
+    // shortcut: 1.9-1.12 trägt den Mob nur im veralteten NBT (EntityTag); dort entfällt der
+    // Mob-Abgleich, wenn die Daten-Komponenten ihn nicht liefern. Upgrade: ENTITY_DATA lesen.
     return SpawnEggDetector.mobFromLegacyData(itemStack.getLegacyItemData());
   }
 
