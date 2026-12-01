@@ -45,6 +45,8 @@ public class InfoPanelListener {
   private final SigGuardAddon addon;
   private Layout layout;
   private long builtAt;
+  private ContainerScreenView titleView;
+  private boolean titleIsAuction;
 
   public InfoPanelListener(SigGuardAddon addon) {
     this.addon = addon;
@@ -78,10 +80,15 @@ public class InfoPanelListener {
     this.draw(event.screenContext(), x, view.top(), panel);
   }
 
-  private static boolean isAuctionHouse(ContainerScreenView view) {
-    String title = PlainTextComponentSerializer.plainText().serialize(view.title());
-    // contains statt startsWith: GG stellt dem Titel unsichtbare Zeichen voran
-    return title.toLowerCase(Locale.ROOT).contains("auktionshaus");
+  // Pro Fenster nur einmal auswerten, nicht in jedem Frame
+  private boolean isAuctionHouse(ContainerScreenView view) {
+    if (view != this.titleView) {
+      String title = PlainTextComponentSerializer.plainText().serialize(view.title());
+      // contains statt startsWith: GG stellt dem Titel unsichtbare Zeichen voran
+      this.titleIsAuction = title.toLowerCase(Locale.ROOT).contains("auktionshaus");
+      this.titleView = view;
+    }
+    return this.titleIsAuction;
   }
 
   /** Bevorzugte Seite, sonst die andere; -1, wenn das Panel auf keiner Seite Platz hat. */
