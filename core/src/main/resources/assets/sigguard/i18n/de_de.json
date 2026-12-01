@@ -39,7 +39,7 @@
       },
       "playerDetection": {
         "name": "Andere Addon-Nutzer markieren",
-        "description": "Zeigt ein grünes Zeichen neben Spielern, die das Addon auch nutzen (Tabliste und Name). Dafür sendet das Addon alle 20 Sekunden seine Version über LabyMod an Spieler in der Nähe. Bei \"aus\" wird nichts gesendet und nichts angezeigt."
+        "description": "Zeigt ein grünes Zeichen neben Spielern, die das Addon auch nutzen (Tabliste und Name). Dafür gibt sich das Addon alle 20 Sekunden über LabyMod mit seiner Version als Nutzer zu erkennen, damit andere Addon-Nutzer in der Nähe dich ebenfalls markieren können. Mehr wird nicht gesendet. Bei \"aus\" sendest und siehst du nichts."
       },
       "slotFrame": {
         "name": "Roter Rahmen um Slots"
@@ -151,6 +151,7 @@
     "messages": {
       "prefix": "[AH-Fake-Warner]",
       "disabled": "Das Addon ist deaktiviert.",
+      "tip": "Tipp: Farben und Tasten (Melden, Erinnern) stellst du in den LabyMod-Einstellungen unter Addons > AH-Fake-Warner ein. Dort kannst du auch \"Andere Addon-Nutzer markieren\" einschalten: Du siehst ein grünes Zeichen bei Spielern mit dem Addon und sie bei dir. Dafür gibt sich das Addon alle 20 Sekunden über LabyMod mit seiner Version als Nutzer zu erkennen. Mehr wird nicht gesendet.",
       "warning": {
         "fake": "FÄLSCHUNG – imitiert %s",
         "suspect": "Mögliche Fälschung – ähnlich zu %s",
@@ -217,7 +218,7 @@
         "off": "aus"
       },
       "report": {
-        "prompt": "Was ist bei „%s“ falsch?",
+        "prompt": "Was ist bei „%s“ falsch? Die Meldung geht mit deinem Spielernamen, dem Item und seinen Daten an den Entwickler (Discord).",
         "btnReal": "Echtes Item als Fake markiert",
         "btnMissed": "Fake nicht erkannt",
         "btnCancel": "Abbrechen",

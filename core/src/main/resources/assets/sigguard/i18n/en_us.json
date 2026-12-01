@@ -39,7 +39,7 @@
       },
       "playerDetection": {
         "name": "Mark other addon users",
-        "description": "Shows a green mark next to players who also use the addon (tab list and name). For this the addon sends its version every 20 seconds through LabyMod to nearby players. When off, nothing is sent and nothing is shown."
+        "description": "Shows a green mark next to players who also use the addon (tab list and name). For this, the addon announces itself as a user, with its version, through LabyMod every 20 seconds, so other addon users nearby can mark you too. Nothing else is sent. When off, you neither send nor see anything."
       },
       "slotFrame": {
         "name": "Red slot frame"
@@ -151,6 +151,7 @@
     "messages": {
       "prefix": "[AH-Fake-Warner]",
       "disabled": "The addon is disabled.",
+      "tip": "Tip: You can change colors and keys (report, remind) in the LabyMod settings under Addons > AH-Fake-Warner. There you can also turn on \"Mark other addon users\": you see a green mark next to players who have the addon, and they see it next to you. For this, the addon announces itself as a user, with its version, through LabyMod every 20 seconds. Nothing else is sent.",
       "warning": {
         "fake": "FAKE – imitates %s",
         "suspect": "Possible fake – similar to %s",
@@ -217,7 +218,7 @@
         "off": "off"
       },
       "report": {
-        "prompt": "What is wrong with \"%s\"?",
+        "prompt": "What is wrong with \"%s\"? The report goes to the developer (Discord) with your player name, the item and its data.",
         "btnReal": "Genuine item marked as fake",
         "btnMissed": "Fake not detected",
         "btnCancel": "Cancel",

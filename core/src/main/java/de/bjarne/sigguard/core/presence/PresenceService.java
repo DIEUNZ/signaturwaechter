@@ -1,7 +1,9 @@
 package de.bjarne.sigguard.core.presence;
 
 import com.google.gson.JsonObject;
+import de.bjarne.sigguard.core.Messages;
 import de.bjarne.sigguard.core.SigGuardAddon;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -22,7 +24,7 @@ import net.labymod.api.labyconnect.LabyConnect;
 public class PresenceService {
 
   private static final String KEY = "sigguard_presence";
-  private static final String SERVER_HOST_PART = "griefergames";
+  private static final String SERVER_HOST = "griefergames.net";
   private static final long SEND_INTERVAL_MILLIS = 20_000;
   private static final long EXPIRE_MILLIS = 70_000;
 
@@ -55,6 +57,7 @@ public class PresenceService {
     if (event.phase() != Phase.POST) {
       return;
     }
+    this.showTipOnce();
     if (!this.active()) {
       this.seen.clear();
       return;
@@ -91,6 +94,16 @@ public class PresenceService {
     }
   }
 
+  // Beim ersten Beitritt auf GrieferGames: einmal auf die Einstellungen hinweisen (nur Info)
+  private void showTipOnce() {
+    if (this.addon.configuration().tipShown().get() || !this.addon.configuration().enabled().get()
+        || !this.onGrieferGames()) {
+      return;
+    }
+    this.addon.configuration().tipShown().set(true);
+    Messages.send("tip");
+  }
+
   private boolean active() {
     return this.addon.configuration().enabled().get()
         && this.addon.configuration().playerDetection().get();
@@ -98,7 +111,10 @@ public class PresenceService {
 
   private boolean onGrieferGames() {
     ServerData server = Laby.labyAPI().serverController().getCurrentServerData();
-    return server != null && server.address() != null
-        && server.address().getHost().toLowerCase().contains(SERVER_HOST_PART);
+    if (server == null || server.address() == null) {
+      return false;
+    }
+    String host = server.address().getHost().toLowerCase(Locale.ROOT);
+    return host.equals(SERVER_HOST) || host.endsWith("." + SERVER_HOST);
   }
 }

@@ -53,7 +53,10 @@ public class SigGuardConfiguration extends AddonConfig {
   private final ConfigProperty<Boolean> verifiedNote = new ConfigProperty<>(true);
 
   @SwitchSetting
-  private final ConfigProperty<Boolean> playerDetection = new ConfigProperty<>(true);
+  private final ConfigProperty<Boolean> playerDetection = new ConfigProperty<>(false);
+
+  // Kein Setting: merkt nur, dass der einmalige Einstellungs-Tipp schon im Chat kam
+  private final ConfigProperty<Boolean> tipShown = new ConfigProperty<>(false);
 
   @SwitchSetting
   private final ConfigProperty<Boolean> slotFrame = new ConfigProperty<>(true);
@@ -179,6 +182,10 @@ public class SigGuardConfiguration extends AddonConfig {
 
   public ConfigProperty<Boolean> verifiedNote() {
     return this.verifiedNote;
+  }
+
+  public ConfigProperty<Boolean> tipShown() {
+    return this.tipShown;
   }
 
   public ConfigProperty<Boolean> playerDetection() {
