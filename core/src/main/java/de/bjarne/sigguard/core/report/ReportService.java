@@ -29,7 +29,6 @@ import net.labymod.api.client.component.event.ClickEvent;
 import net.labymod.api.client.component.format.NamedTextColor;
 import net.labymod.api.client.component.format.TextColor;
 import net.labymod.api.client.component.serializer.legacy.LegacyComponentSerializer;
-import net.labymod.api.nbt.tags.NBTTagCompound;
 
 /**
  * "Fehler melden": merkt sich das Item bei Tastendruck, zeigt eine Auswahl im Chat und sendet
@@ -199,11 +198,10 @@ public class ReportService {
 
   private static String nbt(Hovered hovered) {
     try {
-      if (hovered.itemStack().hasNBTTag()) {
-        NBTTagCompound tag = hovered.itemStack().getNBTTag();
-        return String.valueOf(tag);
+      if (hovered.itemStack().hasDataComponentContainer()) {
+        return String.valueOf(hovered.itemStack().getDataComponentContainer());
       }
-      return "keine NBT-Daten";
+      return "keine Item-Daten";
     } catch (RuntimeException exception) {
       return "nicht lesbar auf dieser Minecraft-Version";
     }

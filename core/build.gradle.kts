@@ -28,10 +28,9 @@ tasks.named<JavaCompile>("compileTestJava") {
 }
 
 // Melde-URL für "Fehler melden": die öffentliche Adresse des Proxys (report-proxy/), nie die
-// Discord-Webhook-URL, denn alles im JAR ist für jeden lesbar. Ohne Wert ist das Feature aus.
+// Discord-Webhook-URL, denn alles im JAR ist für jeden lesbar. Mit -PahtReportUrl= (leer) aus.
 val reportUrl = providers.gradleProperty("ahtReportUrl")
-    .orElse(providers.environmentVariable("AHT_REPORT_URL"))
-    .orElse("")
+    .orElse("https://ah-fake-warner-report.ahfakewarner.workers.dev/report")
 val generatedDir = layout.buildDirectory.dir("generated/buildconfig")
 
 val generateBuildConfig = tasks.register("generateBuildConfig") {

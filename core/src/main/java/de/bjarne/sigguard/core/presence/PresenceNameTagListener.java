@@ -11,6 +11,10 @@ import net.labymod.api.event.client.render.PlayerNameTagRenderEvent;
  */
 public class PresenceNameTagListener {
 
+  // Einmal gebaut: der Event läuft jeden Frame für jeden markierten Spieler
+  private static final Component MARK =
+      Component.text(" " + VersionCompat.USER_MARK, NamedTextColor.GREEN);
+
   private final PresenceService presence;
 
   public PresenceNameTagListener(PresenceService presence) {
@@ -19,12 +23,11 @@ public class PresenceNameTagListener {
 
   @Subscribe
   public void onNameTag(PlayerNameTagRenderEvent event) {
-    if (event.playerInfo() == null || event.nameTag() == null) {
+    if (event.getPlayerInfo() == null || event.nameTag() == null) {
       return;
     }
-    if (this.presence.isAddonUser(event.playerInfo().profile().getUniqueId())) {
-      event.setNameTag(event.nameTag().copy()
-          .append(Component.text(" " + VersionCompat.USER_MARK, NamedTextColor.GREEN)));
+    if (this.presence.isAddonUser(event.getPlayerInfo().profile().getUniqueId())) {
+      event.setNameTag(event.nameTag().copy().append(MARK));
     }
   }
 }

@@ -117,7 +117,7 @@ public final class Messages {
       if (word.isEmpty()) {
         continue;
       }
-      if (!red || line.children().size() > 0) {
+      if (!red || !line.getChildren().isEmpty()) {
         line = line.append(Component.text(" "));
       }
       line = line.append(Component.text(word, red ? NamedTextColor.DARK_RED : NamedTextColor.WHITE)
