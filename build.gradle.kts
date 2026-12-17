@@ -26,7 +26,7 @@ labyMod {
 
     addonInfo {
         namespace = "sigguard"
-        displayName = "AH-Fake-Warner"
+        displayName = "GG-Auktionshaus-Fake-Warner"
         author = "bjarne"
         description = "Schützt im GrieferGames-Auktionshaus vor dem Kauf gefälschter Perks, Prefixe, Suffixe und anderer Admin-Items: Das Addon erkennt Fake-Signaturen, warnt dich und erinnert an ablaufende Auktionen. Die Prüfungen laufen lokal. Nur auf deinen Klick sendet \"Fehler melden\" das Item samt Spielername an den Entwickler; optional (standardmäßig aus) erkennt das Addon andere Nutzer in der Nähe."
         minecraftVersion = "1.8.9,1.12.2,1.21.11,26.3"

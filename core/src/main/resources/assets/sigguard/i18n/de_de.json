@@ -151,7 +151,7 @@
     "messages": {
       "prefix": "[AH-Fake-Warner]",
       "disabled": "Das Addon ist deaktiviert.",
-      "tip": "Tipp: Farben und Tasten (Melden, Erinnern) stellst du in den LabyMod-Einstellungen unter Addons > AH-Fake-Warner ein. Dort kannst du auch \"Andere Addon-Nutzer markieren\" einschalten: Du siehst ein grünes Zeichen bei Spielern mit dem Addon und sie bei dir. Dafür gibt sich das Addon alle 20 Sekunden über LabyMod mit seiner Version als Nutzer zu erkennen. Mehr wird nicht gesendet.",
+      "tip": "Tipp: Farben und Tasten (Melden, Erinnern) stellst du in den LabyMod-Einstellungen unter Addons > GG-Auktionshaus-Fake-Warner ein. Dort kannst du auch \"Andere Addon-Nutzer markieren\" einschalten: Du siehst ein grünes Zeichen bei Spielern mit dem Addon und sie bei dir. Dafür gibt sich das Addon alle 20 Sekunden über LabyMod mit seiner Version als Nutzer zu erkennen. Mehr wird nicht gesendet.",
       "warning": {
         "fake": "FÄLSCHUNG – imitiert %s",
         "suspect": "Mögliche Fälschung – ähnlich zu %s",

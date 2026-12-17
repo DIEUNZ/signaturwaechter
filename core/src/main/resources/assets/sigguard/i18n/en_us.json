@@ -151,7 +151,7 @@
     "messages": {
       "prefix": "[AH-Fake-Warner]",
       "disabled": "The addon is disabled.",
-      "tip": "Tip: You can change colors and keys (report, remind) in the LabyMod settings under Addons > AH-Fake-Warner. There you can also turn on \"Mark other addon users\": you see a green mark next to players who have the addon, and they see it next to you. For this, the addon announces itself as a user, with its version, through LabyMod every 20 seconds. Nothing else is sent.",
+      "tip": "Tip: You can change colors and keys (report, remind) in the LabyMod settings under Addons > GG-Auktionshaus-Fake-Warner. There you can also turn on \"Mark other addon users\": you see a green mark next to players who have the addon, and they see it next to you. For this, the addon announces itself as a user, with its version, through LabyMod every 20 seconds. Nothing else is sent.",
       "warning": {
         "fake": "FAKE – imitates %s",
         "suspect": "Possible fake – similar to %s",
