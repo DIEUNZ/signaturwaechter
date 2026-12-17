@@ -38,6 +38,7 @@ class ItemCatalogTest {
   @Test
   void knownAdminNamesAreRecognized() {
     assertTrue(ItemCatalog.isKnownName(ItemFingerprint.nameKey("2 Sommer-Kisten")));
+    assertTrue(ItemCatalog.isKnownName(ItemFingerprint.nameKey("Grieferpass (Item)")));
     assertFalse(ItemCatalog.isKnownName(ItemFingerprint.nameKey("Diamantschwert")));
   }
 

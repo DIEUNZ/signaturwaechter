@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -31,16 +32,19 @@ public final class ItemCatalog {
     return EXPECTED.get(catalogKey);
   }
 
-  /** Ob der Itemname (als {@link ItemFingerprint#nameKey}) der eines echten Admin-Items ist. */
+  /**
+   * Ob der Itemname (als {@link ItemFingerprint#nameKey}) der eines echten Admin-Items ist, auch
+   * mit abweichender Groß-/Kleinschreibung ("Grieferpass" statt "GrieferPass").
+   */
   public static boolean isKnownName(String nameKey) {
-    return NAME_KEYS.contains(nameKey);
+    return NAME_KEYS.contains(nameKey.toLowerCase(Locale.ROOT));
   }
 
   // Schleife statt Stream (LabyMod-Richtlinie 1.2)
   private static Set<String> nameKeys(Map<String, String> names) {
     Set<String> keys = new HashSet<>();
     for (String name : names.values()) {
-      keys.add(ItemFingerprint.nameKey(name));
+      keys.add(ItemFingerprint.nameKey(name).toLowerCase(Locale.ROOT));
     }
     return keys;
   }
